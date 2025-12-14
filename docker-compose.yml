@@ -1,0 +1,41 @@
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: mydatabase
+    volumes:
+      - mongo_db:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - app-network
+    
+
+  node-app:
+    build: .
+    container_name: node-sample-app
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - MONGO_URI=mongodb://root:example@mongodb:27017/mydatabase?authSource=admin
+    depends_on:
+      - mongodb
+    networks:
+      - app-network
+    command: ["npm", "run", "dev"]
+
+ 
+volumes:
+  mongo_db:
+
+networks:
+  app-network:
+
