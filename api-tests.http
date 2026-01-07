@@ -1,0 +1,328 @@
+### Variables
+@baseUrl = https://z5tks7pu6l.execute-api.us-east-2.amazonaws.com/Prod
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThhMWQ2NjBlMGMyNWFkMGFlOWFkZSIsInVzZXJuYW1lIjoiYWRtaW4xIiwiZW1haWwiOiJhZG1pbjFAZXhhbXBsZS5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3Njc0MTY2MzUsImV4cCI6MTc2NzUwMzAzNX0.y7kd5FXY6CWFdKXKiwJ8Cd6uGi56-nZIXxxDSXtFSjE
+
+### Health Check
+GET {{baseUrl}}/
+
+### Register User (Admin)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin1",
+  "email": "admin1@example.com",
+  "password": "admin123",
+  "role": "admin"
+}
+
+### Register User (Teacher)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "teacher1",
+  "email": "teacher@example.com",
+  "password": "teacher123",
+  "role": "teacher"
+}
+
+### Register User (Student)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "student1",
+  "email": "student@example.com",
+  "password": "student123",
+  "role": "student"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin1@example.com",
+  "password": "admin123"
+}
+
+### Get All Teachers (requires token)
+# Copy token from login response and paste above in @token variable
+GET {{baseUrl}}/teachers
+Authorization: Bearer {{token}}
+
+### Create Teacher (admin only)
+POST {{baseUrl}}/teachers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "John Smith",
+  "subject": "Mathematics"
+}
+
+### Get All Students
+GET {{baseUrl}}/students
+Authorization: Bearer {{token}}
+
+### Create Course
+POST {{baseUrl}}/courses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Introduction to Mathematics",
+  "teacher_id": "6958a21460e0c25ad0ae9ae4"
+}
+
+### Get All Courses
+GET {{baseUrl}}/courses
+Authorization: Bearer {{token}}
+
+### Get Course by ID
+GET {{baseUrl}}/courses/Course1
+Authorization: Bearer {{token}}
+
+### Get Courses by Teacher ID
+GET {{baseUrl}}/courses/teacher/Teach1
+Authorization: Bearer {{token}}
+
+### Get Courses by Student ID
+GET {{baseUrl}}/courses/student/Stu1
+Authorization: Bearer {{token}}
+
+### Update Course
+PUT {{baseUrl}}/courses/Course1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Advanced Mathematics"
+}
+
+### Delete Course
+DELETE {{baseUrl}}/courses/Course1
+Authorization: Bearer {{token}}
+
+### Get Teacher by ID
+GET {{baseUrl}}/teachers/Teach1
+Authorization: Bearer {{token}}
+
+### Get Teachers by Course ID
+GET {{baseUrl}}/teachers/course/Course1
+Authorization: Bearer {{token}}
+
+### Update Teacher
+PUT {{baseUrl}}/teachers/Teach1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "John Smith Updated",
+  "subject": "Advanced Mathematics"
+}
+
+### Assign Courses to Teacher
+PUT {{baseUrl}}/teachers/assign-courses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "teacherId": "Teach1",
+  "courses": ["Course1", "Course2"]
+}
+
+### Delete Teacher
+DELETE {{baseUrl}}/teachers/Teach1
+Authorization: Bearer {{token}}
+
+### Create Student
+POST {{baseUrl}}/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Jane Doe",
+  "enrolledCourses": []
+}
+
+### Get Student by ID
+GET {{baseUrl}}/students/Stu1
+Authorization: Bearer {{token}}
+
+### Get Students by Course ID
+GET {{baseUrl}}/students/course/Course1
+Authorization: Bearer {{token}}
+
+### Update Student
+PUT {{baseUrl}}/students/Stu1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Jane Doe Updated"
+}
+
+### Assign Courses to Student
+PUT {{baseUrl}}/students/assign-courses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "studentId": "Stu1",
+  "courses": ["Course1", "Course2"]
+}
+
+### Delete Student
+DELETE {{baseUrl}}/students/Stu1
+Authorization: Bearer {{token}}
+
+###############################################
+# COMPLETE DEMO WORKFLOW
+###############################################
+
+### STEP 1: Health Check
+GET {{baseUrl}}/
+
+### STEP 2: Register Admin User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo_admin",
+  "email": "demo@example.com",
+  "password": "Demo123!",
+  "role": "admin"
+}
+
+### STEP 3: Login as Admin (Copy token from response)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "Demo123!"
+}
+
+### STEP 4: Create First Teacher
+POST {{baseUrl}}/teachers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Dr. Sarah Johnson",
+  "subject": "Mathematics"
+}
+
+### STEP 5: Create Second Teacher
+POST {{baseUrl}}/teachers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Prof. Michael Chen",
+  "subject": "Computer Science"
+}
+
+### STEP 6: Get All Teachers (Note the _id for course creation)
+GET {{baseUrl}}/teachers
+Authorization: Bearer {{token}}
+
+### STEP 7: Create Course (Use teacher _id from previous response)
+# Replace teacher_id with actual MongoDB _id from Step 6
+POST {{baseUrl}}/courses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Calculus I",
+  "teacher_id": "REPLACE_WITH_TEACHER_ID"
+}
+
+### STEP 8: Create Another Course
+POST {{baseUrl}}/courses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Data Structures",
+  "teacher_id": "REPLACE_WITH_TEACHER_ID"
+}
+
+### STEP 9: Get All Courses (Note courseId for student enrollment)
+GET {{baseUrl}}/courses
+Authorization: Bearer {{token}}
+
+### STEP 10: Create Students
+POST {{baseUrl}}/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Alice Williams",
+  "enrolledCourses": []
+}
+
+### STEP 11: Create Another Student
+POST {{baseUrl}}/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Bob Martinez",
+  "enrolledCourses": []
+}
+
+### STEP 12: Get All Students
+GET {{baseUrl}}/students
+Authorization: Bearer {{token}}
+
+### STEP 13: Assign Courses to Student (Use actual IDs)
+PUT {{baseUrl}}/students/assign-courses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "studentId": "Stu1",
+  "courses": ["Course1", "Course2"]
+}
+
+### STEP 14: Get Student Details by ID
+GET {{baseUrl}}/students/Stu1
+Authorization: Bearer {{token}}
+
+### STEP 15: Get Courses by Teacher ID
+GET {{baseUrl}}/courses/teacher/Teach1
+Authorization: Bearer {{token}}
+
+### STEP 16: Get Students by Course ID
+GET {{baseUrl}}/students/course/Course1
+Authorization: Bearer {{token}}
+
+### STEP 17: Update Teacher Information
+PUT {{baseUrl}}/teachers/Teach1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Dr. Sarah Johnson, PhD",
+  "subject": "Advanced Mathematics"
+}
+
+### STEP 18: Update Course Information
+PUT {{baseUrl}}/courses/Course1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Calculus I - Spring 2026"
+}
+
+### STEP 19: View Updated Course
+GET {{baseUrl}}/courses/Course1
+Authorization: Bearer {{token}}
+
+###############################################
+# End of Demo Workflow
+###############################################

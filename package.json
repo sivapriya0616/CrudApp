@@ -14,9 +14,11 @@
     "author": "",
     "license": "ISC",
     "dependencies": {
+        "@types/aws-lambda": "^8.10.159",
         "@types/mocha": "^10.0.10",
         "@types/nodemon": "^3.1.1",
         "@types/supertest": "^6.0.3",
+        "aws-serverless-express": "^3.4.0",
         "bcryptjs": "^3.0.3",
         "cors": "^2.8.5",
         "dotenv": "^17.2.3",

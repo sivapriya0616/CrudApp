@@ -1,0 +1,13 @@
+version = 0.1
+
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "crud-api-sam-stack"
+s3_bucket = ""
+s3_prefix = "crud-api"
+region = "us-east-2"
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+resolve_image_repos = true
+parameter_overrides = "MongoDBUsername=admin MongoDBPassword=123456 JWTSecret=your-super-secret-thushy-1234"

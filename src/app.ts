@@ -23,7 +23,7 @@ app.use("/students", studentRoutes);
 app.get("/", (req, res) => {
   res.json({ 
     message: "CRUD API is running",
-    docs: "Visit http://localhost:3000/api-docs for API documentation"
+    docs: "Visit /api-docs for API documentation"
   });
 });
 
